@@ -30,7 +30,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         // o cadastro precisa ficar aberto, senão ninguém consegue criar conta
-                        .requestMatchers("/auth/register","/error").permitAll()
+                        .requestMatchers("/auth/register","/error","/actuator/health").permitAll()
                         // todo o resto exige login
                         .anyRequest().authenticated())
                 // login com usuário e senha em cada requisição
