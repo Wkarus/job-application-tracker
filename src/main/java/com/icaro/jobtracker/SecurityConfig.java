@@ -4,11 +4,13 @@ package com.icaro.jobtracker;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 
 // @Configuration: avisa ao Spring que esta classe ensina a montar peças (beans).
 @Configuration
@@ -30,11 +32,11 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         // o cadastro precisa ficar aberto, senão ninguém consegue criar conta
-                        .requestMatchers("/auth/register","/error","/actuator/health").permitAll()
+                        .requestMatchers("/auth/register","/error","/actuator/health","/", "/index.html", "/app.js", "/style.css").permitAll()
                         // todo o resto exige login
                         .anyRequest().authenticated())
                 // login com usuário e senha em cada requisição
-                .httpBasic(Customizer.withDefaults());
+                .httpBasic(basic ->basic.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
         return http.build();    // fecha a montagem
     }
 }

@@ -1,0 +1,308 @@
+/* ============================================================
+   style.css - visual do Job Application Tracker
+   Sem framework: só CSS puro, para a página carregar rápido
+   e você entender cada regra.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1) VARIÁVEIS (cores e medidas num lugar só)
+   ------------------------------------------------------------
+   --nome define uma "variável CSS"; var(--nome) usa o valor.
+   Para trocar a cor do site inteiro, mude só aqui. */
+:root {
+  --cor-fundo: #f3f4f8;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1f2430;
+  --cor-suave: #6b7280;
+  --cor-borda: #d9dce5;
+  --cor-destaque: #4f46e5;       /* roxo-azulado dos botões */
+  --cor-destaque-escura: #4338ca;
+  --cor-ok: #15803d;
+  --cor-erro: #b91c1c;
+  --raio: 10px;                  /* arredondamento dos cantos */
+}
+
+/* ------------------------------------------------------------
+   2) RESET BÁSICO
+   ------------------------------------------------------------
+   box-sizing: border-box faz o width incluir padding e borda.
+   Sem isso, um campo com width:100% + padding estoura a caixa. */
+* {
+  box-sizing: border-box;
+}
+
+/* O atributo HTML "hidden" esconde um elemento, mas regras como
+   display:flex têm prioridade sobre ele. Esta linha garante que
+   "hidden" sempre esconda de verdade (o JS depende disso). */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------
+   3) CONTAINER PRINCIPAL
+   ------------------------------------------------------------
+   max-width limita a largura em telas grandes; margin: auto
+   centraliza; no celular ele ocupa a tela toda (com respiro). */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px 56px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+main > p {
+  margin: 0 0 24px;
+  color: var(--cor-suave);
+}
+
+/* ------------------------------------------------------------
+   4) "CARTÕES" (login e área do app)
+   ------------------------------------------------------------ */
+#auth,
+#app {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(20, 24, 40, 0.06);
+}
+
+/* ------------------------------------------------------------
+   5) ABAS (Entrar / Cadastro)
+   ------------------------------------------------------------ */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 8px 14px;
+  font-size: 1rem;
+  color: var(--cor-suave);
+  cursor: pointer;
+}
+
+/* A classe "active" é ligada/desligada pelo JS (classList.toggle). */
+.tabs button.active {
+  color: var(--cor-destaque);
+  border-bottom-color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   6) FORMULÁRIOS E CAMPOS
+   ------------------------------------------------------------ */
+form {
+  display: flex;
+  flex-direction: column;   /* um campo embaixo do outro */
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+}
+
+/* Contorno visível ao navegar por teclado (acessibilidade). */
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.35);
+  outline-offset: 1px;
+}
+
+/* ------------------------------------------------------------
+   7) BOTÕES
+   ------------------------------------------------------------
+   O seletor "form button" pega os botões de enviar dos
+   formulários; os botões das abas têm regra própria acima. */
+form button[type="submit"] {
+  background: var(--cor-destaque);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+form button[type="submit"]:hover {
+  background: var(--cor-destaque-escura);
+}
+
+/* ------------------------------------------------------------
+   8) MENSAGENS (erro em vermelho, sucesso em verde)
+   ------------------------------------------------------------
+   As classes "ok" e "erro" são colocadas pelo JS em mostrarMensagem(). */
+.msg {
+  min-height: 1.4em;        /* reserva espaço para a tela não "pular" */
+  margin: 14px 0 0;
+  font-size: 0.95rem;
+}
+
+.msg.ok {
+  color: var(--cor-ok);
+}
+
+.msg.erro {
+  color: var(--cor-erro);
+}
+
+/* ------------------------------------------------------------
+   9) ÁREA DO APP: CABEÇALHO COM E-MAIL E BOTÃO SAIR
+   ------------------------------------------------------------ */
+.topo {
+  display: flex;
+  justify-content: space-between;   /* e-mail à esquerda, Sair à direita */
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 0.95rem;
+  color: var(--cor-suave);
+}
+
+.topo strong {
+  color: var(--cor-texto);
+  word-break: break-all;    /* e-mails longos não estouram a tela */
+}
+
+#btn-sair {
+  background: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--cor-texto);
+}
+
+#btn-sair:hover {
+  background: var(--cor-fundo);
+}
+
+/* Formulário de nova candidatura: separado da lista por uma linha. */
+#form-candidatura {
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+/* ------------------------------------------------------------
+   10) LISTA DE CANDIDATURAS
+   ------------------------------------------------------------ */
+#lista {
+  list-style: none;         /* tira as bolinhas padrão */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#lista li {
+  display: flex;
+  flex-wrap: wrap;          /* no celular os itens quebram de linha */
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: #fafbff;
+}
+
+/* Empresa + vaga ocupam o espaço que sobrar, empurrando
+   o seletor e o botão para a direita. */
+#lista li strong {
+  font-size: 1.02rem;
+}
+
+#lista li span {
+  flex: 1 1 140px;
+  color: var(--cor-suave);
+}
+
+#lista li a {
+  color: var(--cor-destaque);
+  font-size: 0.9rem;
+}
+
+#lista li select {
+  padding: 6px 8px;
+  font-size: 0.9rem;
+}
+
+#lista li button {
+  background: #fff;
+  color: var(--cor-erro);
+  border: 1px solid #f1b4b4;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#lista li button:hover {
+  background: #fef2f2;
+}
+
+#vazio {
+  color: var(--cor-suave);
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------
+   11) CELULAR
+   ------------------------------------------------------------
+   @media aplica as regras só em telas estreitas (até 520px). */
+@media (max-width: 520px) {
+  main {
+    padding-top: 20px;
+  }
+
+  #auth,
+  #app {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}

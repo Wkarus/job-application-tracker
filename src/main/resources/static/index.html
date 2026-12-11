@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+    <h1>Job Application Tracker</h1>
+    <p>Organize as suas candidaturas. Crie uma conta de teste para experimentar.</p>
+
+    <section id="auth">
+        <div class="tabs">
+            <button id="tab-entrar" class="active" type="button">Entrar</button>
+            <button id="tab-cadastro" type="button">Cadastro</button>
+        </div>
+
+        <form id="form-entrar">
+            <label>E-mail <input type="email" id="entrar-email" required></label>
+            <label>Senha <input type="password" id="entrar-senha" required></label>
+            <button type="submit">Entrar</button>
+        </form>
+
+        <form id="form-cadastro" hidden>
+
+            <label>E-mail <input type="email" id="cadastro-email" required></label>
+            <label>Senha <input type="password" id="cadastro-senha" minlength="8" required></label>
+            <button type="submit">Criar conta</button>
+        </form>
+
+        <p id="msg" class="msg"></p>
+    </section>
+
+    <section id="app" hidden>
+        <header class="topo">
+            <span>Logado como <strong id="usuario"></strong></span>
+            <button id="btn-sair" type="button">Sair</button>
+        </header>
+
+        <form id="form-candidatura">
+            <h2>Nova candidatura</h2>
+            <label>Empresa <input id="cand-empresa" required></label>
+            <label>Vaga <input id="cand-vaga" required></label>
+            <label>Link da vaga (opcional) <input type="url" id="cand-link"></label>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <h2>As minhas candidaturas</h2>
+        <p id="vazio" hidden>Nenhuma candidatura ainda.</p>
+        <ul id="lista"></ul>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
